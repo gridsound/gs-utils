@@ -94,6 +94,13 @@ function GSUaudioParamError( from, err ) {
 }
 
 // .............................................................................
+function GSUgetBpmFromName( s ) {
+	const reg = /(^|[^a-z\d])((\d{2,3})[ _-]?bpm|bpm[ _-]?(\d{2,3}))([^a-z\d]|$)/ui.exec( s );
+
+	return +( reg?.[ 3 ] || reg?.[ 4 ] || 0 );
+}
+
+// .............................................................................
 function GSUhashBufferV1( u8buf ) {
 	const hash = new Uint8Array( 19 );
 	const len = `${ u8buf.length }`.padStart( 9, "0" );
