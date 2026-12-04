@@ -94,11 +94,13 @@ function GSUaudioParamError( from, err ) {
 }
 
 // .............................................................................
-function GSUgetBpmFromName( s ) {
-	const reg = /(^|[^a-z\d])((\d{2,3})[ _-]?bpm|bpm[ _-]?(\d{2,3}))([^a-z\d]|$)/ui.exec( s );
+const GSUbpmRegex = /(^|[^a-z\d])((\d{2,3})[ _-]?bpm|bpm[ _-]?(\d{2,3}))([^a-z\d]|$)/ui;
+const GSUhasBpmInName = s => GSUbpmRegex.test( s );
+const GSUgetBpmFromName = s => {
+	const reg = GSUbpmRegex.exec( s );
 
 	return +( reg?.[ 3 ] || reg?.[ 4 ] || 0 );
-}
+};
 
 // .............................................................................
 function GSUhashBufferV1( u8buf ) {
