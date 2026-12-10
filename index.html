@@ -696,6 +696,18 @@
 		test( "audioDelayDuration_a", GSUaudioDelayDuration(  1,  .5, .01 ),  7 );
 		test( "audioDelayDuration_b", GSUaudioDelayDuration(  1,  .9993605 ), 3600 );
 	} );
+	tests( "GSUaudioHzToName", () => {
+		test( "audioHzToName_0", GSUaudioHzToName(    27.5        ), "A0"  );
+		test( "audioHzToName_1", GSUaudioHzToName(    55          ), "A1"  );
+		test( "audioHzToName_2", GSUaudioHzToName(   110          ), "A2"  );
+		test( "audioHzToName_3", GSUaudioHzToName(   220          ), "A3"  );
+		test( "audioHzToName_4", GSUaudioHzToName(   233.08       ), "A#3" );
+		test( "audioHzToName_5", GSUaudioHzToName(   440          ), "A4"  );
+		test( "audioHzToName_6", GSUaudioHzToName(   440,    "c"  ), "A4"  );
+		test( "audioHzToName_7", GSUaudioHzToName(   440,    "do" ), "La4" );
+		test( "audioHzToName_8", GSUaudioHzToName( 13289.75, "c"  ), "G#9" );
+		test( "audioHzToName_9", GSUaudioHzToName( 13289.75, "do" ), "Sol#9" );
+	} );
 </script>
 
 <!-- ....................................................................... -->

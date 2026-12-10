@@ -1,6 +1,20 @@
 "use strict";
 
 // .............................................................................
+const GSUaudioNoteNames = GSUdeepFreeze( {
+	do: [ "Do", "Do#", "Ré", "Ré#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si" ],
+	c:  [ "C",  "C#",  "D",  "D#",  "E",  "F",  "F#",  "G",   "G#",   "A",  "A#",  "B" ],
+} );
+const GSUaudioHzToName = ( hz, doremi = "c" ) => {
+	if ( GSUisNum( hz ) ) {
+		const note = Math.round( 12 * Math.log2( hz / 440 ) + 57 );
+
+		return `${ GSUaudioNoteNames[ doremi ][ note % 12 ] }${ note / 12 | 0 }`;
+	}
+	return null;
+};
+
+// .............................................................................
 const GSUXtoHz_a = 128;
 const GSUXtoHz_b = .945;
 const GSUXtoHz_c = GSUXtoHz_a - GSUXtoHz_b;
